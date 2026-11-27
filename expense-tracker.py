@@ -1,7 +1,13 @@
 expenses = []
 def add_expense():
-# Travail de l'etudiant A
- pass
+    description = input("Description : ")
+    amount = float(input("Montant : "))
+    expenses.append({
+        "description": description,
+        "amount": amount
+        })
+    print("Depense ajoutee !")
+
 def show_expenses():
     if not expenses:
         print("Aucune depense enregistree.")
@@ -36,4 +42,19 @@ def main():
             print("Choix invalide.")
 if __name__ == "__main__":
  main()
-    
+def delete_expense():
+    if not expenses:
+        print("No expenses to delete.")
+        return
+    for number, expense in enumerate(expenses, start=1):
+        print(f"{number}. {expense['description']}")
+    choice = input("Expense number to delete: ")
+    if not choice.isdigit():
+        print("Invalid expense number.")
+        return
+    index = int(choice) - 1
+    if 0 <= index < len(expenses):
+        removed = expenses.pop(index)
+        print(f"Deleted: {removed['description']}")
+    else:
+        print("Invalid expense number.")    
