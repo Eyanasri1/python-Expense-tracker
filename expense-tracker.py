@@ -1,7 +1,17 @@
 expenses = []
+
+
 def add_expense():
-# Travail de l'etudiant A
- pass
+    description = input("Description : ")
+    try:
+        amount = float(input("Montant : "))
+    except ValueError:
+        print("Montant invalide.")
+        return
+    expenses.append({"description": description, "amount": amount})
+    print("Depense ajoutee.")
+
+
 def show_expenses():
     if not expenses:
         print("Aucune depense enregistree.")
@@ -15,14 +25,26 @@ def show_total():
     total = sum(item["amount"] for item in expenses)
     print(f"Total : {total:.2f}")
 
+
+def show_average():
+    if not expenses:
+        print("No expenses recorded.")
+        return
+    total = sum(item["amount"] for item in expenses)
+    average = total / len(expenses)
+    print(f"Average expense: {average:.2f}")
+
+
 def main():
     while True:
-        print("\n===== SUIVI DES DEPENSES =====")
-        print("1. Ajouter une depense") 
-        print("2. Afficher les depenses") 
+        print("\n===== EXPENSE TRACKER =====")
+        print("1. Ajouter une depense")
+        print("2. Afficher les depenses")
         print("3. Afficher le total")
         print("4. Quitter")
+        print("5. Afficher la moyenne")
         choice = input("Votre choix : ")
+
         if choice == "1":
             add_expense()
         elif choice == "2":
@@ -32,8 +54,11 @@ def main():
         elif choice == "4":
             print("Au revoir !")
             break
+        elif choice == "5":
+            show_average()
         else:
             print("Choix invalide.")
+
+
 if __name__ == "__main__":
- main()
-    
+    main()
